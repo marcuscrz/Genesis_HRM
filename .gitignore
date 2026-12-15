@@ -1,0 +1,34 @@
+# Build output
+target/
+dependency-reduced-pom.xml
+
+# IDEs
+.idea/
+*.iml
+*.iws
+*.ipr
+out/
+.vscode/
+.settings/
+.project
+.classpath
+.factorypath
+bin/
+nbproject/
+nbbuild/
+nbdist/
+.nb-gradle/
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Local configuration and secrets
+*.properties
+!*.properties.example
+.env
+
+# Keystores / truststores: never commit
+certs/*
+!certs/.gitkeep
+!certs/README.md

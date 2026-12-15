@@ -1,0 +1,21 @@
+# Genesis HRM server configuration.
+# Copy to server.properties (git-ignored) and fill in the secrets.
+# Relative paths are resolved against the working directory the server is started from.
+
+# --- PostgreSQL ---
+db.url=jdbc:postgresql://localhost:5432/genesis_hrm
+db.user=genesis
+db.password=
+
+# --- RMI registry exposed to hrm-client ---
+rmi.port=1099
+
+# --- Mock Payroll System (prs-mock) ---
+prs.host=localhost
+prs.port=1100
+
+# --- TLS (see certs/README.md) ---
+ssl.keystore.path=../certs/hrm-server.p12
+ssl.keystore.password=
+ssl.truststore.path=../certs/hrm-server-truststore.p12
+ssl.truststore.password=

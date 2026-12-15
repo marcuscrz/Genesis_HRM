@@ -1,0 +1,22 @@
+services:
+  postgres:
+    image: postgres:19
+    container_name: genesis-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: genesis_hrm
+      POSTGRES_USER: genesis
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    ports:
+      - "5432:5432"
+    volumes:
+      # PostgreSQL 18+ images keep data in a version-specific subfolder of /var/lib/postgresql
+      - genesis-pgdata:/var/lib/postgresql
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U genesis -d genesis_hrm"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  genesis-pgdata:

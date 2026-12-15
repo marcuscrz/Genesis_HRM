@@ -1,0 +1,14 @@
+/* Genesis HRM palette. Variables are defined on .root so every node inherits them. */
+.root {
+    -genesis-primary:       #ED1C2E;
+    -genesis-primary-hover: #C8102E;
+    -genesis-red-tint:      #FDECEE;
+    -genesis-grey:          #6F7C7D;
+    -genesis-charcoal:      #2E3436;
+    -genesis-border:        #D9DEDE;
+    -genesis-app-bg:        #F4F5F5;
+    -genesis-surface:       #FFFFFF;
+    -genesis-success:       #2E7D4F;
+    -genesis-warning:       #B7791F;
+    -genesis-error:         #9B1C1C;
+}
