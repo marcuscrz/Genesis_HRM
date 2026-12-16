@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+
+<HBox xmlns:fx="http://javafx.com/fxml" styleClass="brand">
+    <Region styleClass="brand-bar"/>
+    <Label styleClass="brand-name" text="GENESIS"/>
+    <Label styleClass="brand-product" text="HRM"/>
+</HBox>

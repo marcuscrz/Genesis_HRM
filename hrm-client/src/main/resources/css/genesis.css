@@ -5,10 +5,277 @@
     -genesis-red-tint:      #FDECEE;
     -genesis-grey:          #6F7C7D;
     -genesis-charcoal:      #2E3436;
+    -genesis-text-muted:    #5E6A6B;
     -genesis-border:        #D9DEDE;
     -genesis-app-bg:        #F4F5F5;
     -genesis-surface:       #FFFFFF;
     -genesis-success:       #2E7D4F;
+    -genesis-success-tint:  #EEF6F1;
+    -genesis-success-line:  #C9E2D2;
     -genesis-warning:       #B7791F;
+    -genesis-warning-tint:  #FBF1E0;
+    -genesis-warning-text:  #8A5A12;
     -genesis-error:         #9B1C1C;
+
+    /* AtlantaFX accent: focus rings and text selection */
+    -color-accent-fg:       -genesis-primary;
+    -color-accent-emphasis: -genesis-primary;
+    -color-accent-muted:    -genesis-primary;
+    -color-accent-subtle:   -genesis-red-tint;
+
+    /* Bundled in /fonts. For semibold, use the family "Inter Semi Bold": JavaFX does not map weight 600 to it. */
+    -fx-font-family: "Inter";
+    -fx-font-size: 14px;
+}
+
+.label {
+    -fx-text-fill: -genesis-charcoal;
+}
+
+.home {
+    -fx-background-color: -genesis-app-bg;
+}
+
+/* Icons */
+.icon-shape {
+    -fx-fill: transparent;
+    -fx-stroke: -genesis-grey;
+    -fx-stroke-width: 2;
+    -fx-stroke-line-cap: round;
+    -fx-stroke-line-join: round;
+}
+
+/* Buttons */
+.button-primary,
+.button-outline,
+.button-text {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-padding: 0 16px;
+    -fx-background-insets: 0;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+    -fx-border-width: 1px;
+    -fx-font-family: "Inter Semi Bold";
+    -fx-graphic-text-gap: 8px;
+    -fx-cursor: hand;
+}
+.button-primary {
+    -fx-background-color: -genesis-primary;
+    -fx-border-color: -genesis-primary;
+    -fx-text-fill: white;
+}
+.button-primary:hover {
+    -fx-background-color: -genesis-primary-hover;
+    -fx-border-color: -genesis-primary-hover;
+}
+.button-primary .icon-shape {
+    -fx-stroke: white;
+}
+.button-outline {
+    -fx-background-color: -genesis-surface;
+    -fx-border-color: -genesis-grey;
+    -fx-text-fill: -genesis-charcoal;
+}
+.button-text {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-text-fill: -genesis-charcoal;
+}
+.button-outline:hover,
+.button-text:hover {
+    -fx-background-color: -genesis-app-bg;
+}
+.button-small {
+    -fx-min-height: 28px;
+    -fx-pref-height: 28px;
+    -fx-padding: 0 10px;
+    -fx-font-size: 13px;
+}
+.button-primary:focus-visible {
+    -fx-border-color: -genesis-charcoal;
+}
+.button-outline:focus-visible,
+.button-text:focus-visible {
+    -fx-border-color: -genesis-primary;
+}
+
+/* Form fields */
+.field {
+    -fx-spacing: 6px;
+}
+.field-label,
+.field-hint {
+    -fx-font-size: 12px;
+    -fx-text-fill: -genesis-text-muted;
+}
+.field-label {
+    -fx-font-family: "Inter Semi Bold";
+}
+.field .text-field {
+    -fx-min-height: 36px;
+    -fx-pref-height: 36px;
+    -fx-text-fill: -genesis-charcoal;
+    -fx-prompt-text-fill: -genesis-grey;
+}
+.field .field-readonly {
+    -fx-background-color: -genesis-border, -genesis-app-bg;
+}
+.reveal-button {
+    -fx-background-color: transparent;
+    -fx-background-radius: 4px;
+    -fx-padding: 4px;
+}
+.reveal-button:hover,
+.reveal-button:focus-visible {
+    -fx-background-color: -genesis-app-bg;
+}
+.reveal-button .icon-shape {
+    -fx-stroke-width: 1.75;
+}
+.reveal-button:selected .icon-shape,
+.reveal-button:focus-visible .icon-shape {
+    -fx-stroke: -genesis-primary;
+}
+
+/* Banners */
+.banner {
+    -fx-spacing: 10px;
+    -fx-padding: 12px 14px;
+    -fx-background-radius: 4px;
+    -fx-border-radius: 4px;
+}
+.banner-title {
+    -fx-font-family: "Inter Semi Bold";
+}
+.banner-text {
+    -fx-font-size: 13px;
+}
+.banner-success {
+    -fx-background-color: -genesis-success-tint;
+    -fx-border-color: -genesis-success-line;
+}
+.banner-success .banner-title {
+    -fx-text-fill: -genesis-success;
+}
+.banner-success .icon-shape {
+    -fx-stroke: -genesis-success;
+}
+
+/* Sign in and password reset */
+.auth-page {
+    -fx-background-color: -genesis-app-bg;
+    -fx-background-insets: 0;
+    -fx-border-width: 0;
+    -fx-padding: 0;
+}
+.auth-page > .viewport {
+    -fx-background-color: -genesis-app-bg;
+}
+.auth-content {
+    -fx-alignment: center;
+    -fx-spacing: 20px;
+    -fx-padding: 20px;
+}
+.auth-card {
+    -fx-spacing: 20px;
+    -fx-padding: 40px;
+    -fx-background-color: -genesis-surface;
+    -fx-background-radius: 4px;
+    -fx-border-color: -genesis-border;
+    -fx-border-radius: 4px;
+}
+.auth-heading {
+    -fx-spacing: 4px;
+}
+.auth-title {
+    -fx-font-size: 24px;
+    -fx-font-family: "Inter Semi Bold";
+}
+.auth-subtitle {
+    -fx-text-fill: -genesis-text-muted;
+}
+.auth-form {
+    -fx-spacing: 16px;
+}
+.auth-help {
+    -fx-alignment: center-left;
+    -fx-padding: 16px 0 0 0;
+    -fx-border-color: -genesis-border transparent transparent transparent;
+}
+.auth-help-text {
+    -fx-font-size: 13px;
+    -fx-text-fill: -genesis-text-muted;
+}
+.auth-footer {
+    -fx-font-size: 12px;
+    -fx-text-fill: -genesis-text-muted;
+}
+.brand {
+    -fx-alignment: center-left;
+    -fx-spacing: 10px;
+}
+.brand-bar {
+    -fx-min-width: 4px;
+    -fx-pref-width: 4px;
+    -fx-min-height: 22px;
+    -fx-pref-height: 22px;
+    -fx-background-color: -genesis-primary;
+    -fx-background-radius: 1px;
+}
+.brand-name {
+    -fx-font-size: 17px;
+    -fx-font-family: "Inter Semi Bold";
+}
+.brand-product {
+    -fx-font-size: 17px;
+    -fx-text-fill: -genesis-text-muted;
+}
+.request-card {
+    -fx-spacing: 14px;
+    -fx-padding: 14px 16px;
+    -fx-border-color: -genesis-border;
+    -fx-border-radius: 4px;
+}
+.request-title {
+    -fx-font-family: "Inter Semi Bold";
+}
+.detail {
+    -fx-spacing: 4px;
+}
+.badge-pending {
+    -fx-padding: 3px 9px;
+    -fx-background-color: -genesis-warning-tint;
+    -fx-background-radius: 999px;
+    -fx-text-fill: -genesis-warning-text;
+    -fx-font-size: 12px;
+    -fx-font-family: "Inter Semi Bold";
+    -fx-graphic-text-gap: 6px;
+}
+.badge-dot {
+    -fx-min-width: 6px;
+    -fx-pref-width: 6px;
+    -fx-max-width: 6px;
+    -fx-min-height: 6px;
+    -fx-pref-height: 6px;
+    -fx-max-height: 6px;
+    -fx-background-color: -genesis-warning;
+    -fx-background-radius: 3px;
+}
+.rules {
+    -fx-spacing: 8px;
+    -fx-padding: 12px 14px;
+    -fx-background-color: -genesis-app-bg;
+    -fx-background-radius: 4px;
+}
+.rule {
+    -fx-font-size: 13px;
+    -fx-text-fill: -genesis-text-muted;
+    -fx-graphic-text-gap: 8px;
+}
+.rule:met {
+    -fx-text-fill: -genesis-charcoal;
+}
+.rule:met .icon-shape {
+    -fx-stroke: -genesis-success;
 }
