@@ -21,7 +21,7 @@ hrm-client ──RMI/TLS──▶ hrm-server ──RMI/mutual TLS──▶ prs-m
 
 ## Prerequisites
 
-- JDK 25
+- JDK 21 or later
 - Maven 3.9+
 - PostgreSQL (the bundled `docker-compose.yml` runs one for you; any local install also works)
 
@@ -29,8 +29,8 @@ hrm-client ──RMI/TLS──▶ hrm-server ──RMI/mutual TLS──▶ prs-m
 
 1. Database password: copy `.env.example` to `.env` and set `POSTGRES_PASSWORD`.
 2. Config: copy
-   - `hrm-server/src/main/resources/server.properties.example` → `server.properties`
-   - `prs-mock/src/main/resources/prs.properties.example` → `prs.properties`
+   - `hrm-server/src/main/resources/server.properties` → `server.properties`
+   - `prs-mock/src/main/resources/prs.properties` → `prs.properties`
 
    and fill in the passwords. The real `.properties` files are git-ignored.
 3. Certificates: follow [`certs/README.md`](certs/README.md).
