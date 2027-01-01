@@ -22,7 +22,7 @@ public class LoginController {
         this.navigator = navigator;
     }
 
-    /** Shows the screen as it appears right after a password reset. */
+    /** Shows the screen as it appears right after a password reset.  */
     void showPasswordUpdated(String username) {
         passwordUpdatedBanner.setVisible(true);
         passwordUpdatedBanner.setManaged(true);
