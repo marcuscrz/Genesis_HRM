@@ -1,6 +1,8 @@
 package com.genesis.hrm.client.auth;
 
 import com.genesis.hrm.client.common.RevealablePasswordField;
+import com.genesis.hrm.client.employee.data.EmployeeService;
+import com.genesis.hrm.client.employee.data.SampleEmployeeService;
 import com.genesis.hrm.client.shell.Navigator;
 import com.genesis.hrm.client.shell.View;
 import javafx.fxml.FXML;
@@ -32,8 +34,9 @@ public class LoginController {
 
     @FXML
     private void signIn() {
-        // TODO: authenticate against hrm-server. Any input is accepted for now.
-        navigator.show(View.HOME);
+        // TODO: authenticate against hrm-server. Any input is accepted, and picks a sample employee.
+        navigator.register(EmployeeService.class, SampleEmployeeService.forUsername(usernameField.getText()));
+        navigator.show(View.WORKSPACE);
     }
 
     @FXML

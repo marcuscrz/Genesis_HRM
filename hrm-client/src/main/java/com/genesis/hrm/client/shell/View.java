@@ -7,7 +7,8 @@ public enum View {
     RESET_REQUEST("/fxml/auth/reset-request.fxml"),
     RESET_REQUESTED("/fxml/auth/reset-requested.fxml"),
     SET_NEW_PASSWORD("/fxml/auth/set-new-password.fxml"),
-    HOME("/fxml/shell/home.fxml");
+    /** The signed-in window: header, side navigation and the current {@link Page}. */
+    WORKSPACE("/fxml/shell/workspace.fxml");
 
     private final String fxml;
 

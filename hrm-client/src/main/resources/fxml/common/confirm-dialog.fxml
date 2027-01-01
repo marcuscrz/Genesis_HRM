@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.genesis.hrm.client.common.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.common.ConfirmDialogController"
+      styleClass="dialog" maxWidth="480" maxHeight="-Infinity">
+    <HBox styleClass="dialog-header">
+        <Label fx:id="title" styleClass="dialog-title" wrapText="true"/>
+        <Region HBox.hgrow="ALWAYS"/>
+        <Button styleClass="dialog-close" accessibleText="Close" onAction="#cancel">
+            <graphic>
+                <Icon glyph="CLOSE" size="18"/>
+            </graphic>
+        </Button>
+    </HBox>
+    <VBox styleClass="dialog-body">
+        <VBox styleClass="dialog-summary">
+            <Label fx:id="summaryTitle" styleClass="dialog-summary-title" wrapText="true"/>
+            <Label fx:id="summaryText" styleClass="dialog-summary-text" wrapText="true"/>
+        </VBox>
+        <Label fx:id="message" wrapText="true"/>
+    </VBox>
+    <HBox styleClass="dialog-footer">
+        <Button fx:id="cancelButton" styleClass="button-outline" cancelButton="true" onAction="#cancel"/>
+        <Button fx:id="confirmButton" styleClass="button-primary" onAction="#confirm"/>
+    </HBox>
+</VBox>

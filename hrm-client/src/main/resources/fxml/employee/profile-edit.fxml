@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import atlantafx.base.controls.CustomTextField?>
+<?import com.genesis.hrm.client.common.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.employee.ProfileEditController"
+      styleClass="page">
+    <VBox styleClass="page-header">
+        <HBox styleClass="breadcrumb">
+            <Label text="My Workspace"/>
+            <Icon glyph="CHEVRON_RIGHT" size="12"/>
+            <Label text="My Profile"/>
+            <Icon glyph="CHEVRON_RIGHT" size="12"/>
+            <Label styleClass="breadcrumb-current" text="Edit"/>
+        </HBox>
+        <HBox styleClass="page-heading">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label styleClass="page-title" text="Edit profile"/>
+                <Label styleClass="page-subtitle"
+                       text="First name, last name and IC are set by HR and can’t be edited here."/>
+            </VBox>
+            <HBox styleClass="button-row">
+                <Button styleClass="button-outline" text="Cancel" cancelButton="true" onAction="#cancel"/>
+                <Button styleClass="button-primary" text="Save changes" defaultButton="true" onAction="#save">
+                    <graphic>
+                        <Icon glyph="CHECK"/>
+                    </graphic>
+                </Button>
+            </HBox>
+        </HBox>
+    </VBox>
+
+    <fx:include source="profile-summary.fxml"/>
+
+    <GridPane styleClass="card-grid" hgap="16" vgap="16">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <VBox styleClass="card" maxHeight="Infinity">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Personal"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="card-meta" text="Set by HR">
+                    <graphic>
+                        <Icon glyph="LOCK" size="12"/>
+                    </graphic>
+                </Label>
+            </HBox>
+            <GridPane styleClass="card-body, form-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="FIRST NAME"/>
+                    <CustomTextField fx:id="firstName" styleClass="field-readonly" accessibleText="First name"
+                                     editable="false" focusTraversable="false">
+                        <right><Icon glyph="LOCK"/></right>
+                    </CustomTextField>
+                </VBox>
+                <VBox styleClass="field" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="LAST NAME"/>
+                    <CustomTextField fx:id="lastName" styleClass="field-readonly" accessibleText="Last name"
+                                     editable="false" focusTraversable="false">
+                        <right><Icon glyph="LOCK"/></right>
+                    </CustomTextField>
+                </VBox>
+                <VBox styleClass="field" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="ID TYPE"/>
+                    <CustomTextField fx:id="idType" styleClass="field-readonly" accessibleText="ID type"
+                                     editable="false" focusTraversable="false">
+                        <right><Icon glyph="LOCK"/></right>
+                    </CustomTextField>
+                </VBox>
+                <VBox styleClass="field" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label fx:id="idNumberLabel" styleClass="field-label"/>
+                    <CustomTextField fx:id="idNumber" styleClass="field-readonly" editable="false"
+                                     focusTraversable="false">
+                        <right><Icon glyph="LOCK"/></right>
+                    </CustomTextField>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.columnIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Contact"/>
+            </HBox>
+            <GridPane styleClass="card-body, form-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="PHONE"/>
+                    <TextField fx:id="phone" accessibleText="Phone" promptText="e.g. 012-345 6789"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="EMAIL"/>
+                    <TextField fx:id="email" accessibleText="Email" promptText="e.g. name@genesistech.my"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                    <Label styleClass="field-label" text="ADDRESS"/>
+                    <TextField fx:id="address" accessibleText="Address"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.rowIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Emergency contact"/>
+            </HBox>
+            <GridPane styleClass="card-body, form-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="NAME"/>
+                    <TextField fx:id="emergencyName" accessibleText="Emergency contact name"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="RELATIONSHIP"/>
+                    <ComboBox fx:id="emergencyRelationship" accessibleText="Emergency contact relationship"
+                              promptText="Choose" maxWidth="Infinity"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="PHONE"/>
+                    <TextField fx:id="emergencyPhone" accessibleText="Emergency contact phone"
+                               promptText="e.g. 012-345 6789"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Bank details (payroll)"/>
+            </HBox>
+            <GridPane styleClass="card-body, form-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="field">
+                    <Label styleClass="field-label" text="BANK"/>
+                    <ComboBox fx:id="bank" accessibleText="Bank" promptText="Choose" maxWidth="Infinity"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="ACCOUNT HOLDER"/>
+                    <TextField fx:id="accountHolder" accessibleText="Account holder"/>
+                </VBox>
+                <VBox styleClass="field" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="ACCOUNT NUMBER"/>
+                    <TextField fx:id="accountNumber" accessibleText="Account number"/>
+                    <Label styleClass="field-hint" wrapText="true" text="Changes go to payroll at the next sync."/>
+                </VBox>
+            </GridPane>
+        </VBox>
+    </GridPane>
+</VBox>

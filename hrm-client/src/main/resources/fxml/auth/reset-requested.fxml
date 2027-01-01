@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
+<?import com.genesis.hrm.client.common.Badge?>
 <?import com.genesis.hrm.client.common.Icon?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
@@ -25,11 +26,7 @@
                 <HBox alignment="CENTER_LEFT">
                     <Label styleClass="request-title" text="Reset request"/>
                     <Region HBox.hgrow="ALWAYS"/>
-                    <Label styleClass="badge-pending" text="Pending">
-                        <graphic>
-                            <Region styleClass="badge-dot"/>
-                        </graphic>
-                    </Label>
+                    <Badge text="Pending" tone="WARNING"/>
                 </HBox>
                 <HBox spacing="24">
                     <VBox styleClass="detail" HBox.hgrow="ALWAYS" minWidth="0" prefWidth="100">

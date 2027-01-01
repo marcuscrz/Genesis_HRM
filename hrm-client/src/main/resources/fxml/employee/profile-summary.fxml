@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.genesis.hrm.client.common.Badge?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+
+<!-- Who the profile belongs to. Included at the top of My Profile and Edit profile. -->
+<HBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.employee.ProfileSummaryController"
+      styleClass="card, profile-summary">
+    <Label fx:id="avatar" styleClass="avatar, avatar-large"/>
+    <VBox HBox.hgrow="ALWAYS">
+        <Label fx:id="name" styleClass="profile-name"/>
+        <Label fx:id="details" styleClass="profile-details"/>
+    </VBox>
+    <!-- TODO: take the employment status from hrm-server; every sample employee is active -->
+    <Badge text="Active" tone="SUCCESS"/>
+</HBox>

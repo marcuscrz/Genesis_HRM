@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.genesis.hrm.client.common.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.Tooltip?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<StackPane xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.shell.WorkspaceController"
+           styleClass="workspace">
+    <BorderPane fx:id="app" styleClass="workspace-app">
+        <top>
+            <HBox styleClass="app-header">
+                <HBox styleClass="brand, brand-on-dark">
+                    <Region styleClass="brand-bar"/>
+                    <Label styleClass="brand-name" text="GENESIS"/>
+                    <Label styleClass="brand-product" text="HRM"/>
+                </HBox>
+                <Region HBox.hgrow="ALWAYS"/>
+                <HBox styleClass="header-user">
+                    <Label fx:id="avatar" styleClass="avatar"/>
+                    <Label fx:id="userName" styleClass="header-user-name"/>
+                    <Label fx:id="role" styleClass="header-role"/>
+                    <Region styleClass="header-divider"/>
+                    <Button styleClass="header-button" text="Log out" onAction="#logOut">
+                        <graphic>
+                            <Icon glyph="LOG_OUT"/>
+                        </graphic>
+                    </Button>
+                </HBox>
+            </HBox>
+        </top>
+        <left>
+            <VBox styleClass="side-nav">
+                <VBox styleClass="side-nav-group">
+                    <Label styleClass="side-nav-heading" text="MY WORKSPACE"/>
+                    <Button fx:id="navHome" styleClass="nav-item" text="Home" maxWidth="Infinity" onAction="#showHome">
+                        <graphic>
+                            <Icon glyph="HOME" size="18"/>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="navProfile" styleClass="nav-item" text="My Profile" maxWidth="Infinity"
+                            onAction="#showProfile">
+                        <graphic>
+                            <Icon glyph="USER" size="18"/>
+                        </graphic>
+                    </Button>
+                    <Button fx:id="navFamily" styleClass="nav-item" text="Family Details" maxWidth="Infinity"
+                            onAction="#showFamily">
+                        <graphic>
+                            <Icon glyph="USERS" size="18"/>
+                        </graphic>
+                    </Button>
+                    <!-- Pages not built yet: shown, but they do nothing -->
+                    <Button styleClass="nav-item" text="Apply for Leave" maxWidth="Infinity">
+                        <graphic>
+                            <Icon glyph="CALENDAR_PLUS" size="18"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Coming soon"/>
+                        </tooltip>
+                    </Button>
+                    <Button styleClass="nav-item" text="My Leave Applications" maxWidth="Infinity">
+                        <graphic>
+                            <Icon glyph="LIST" size="18"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Coming soon"/>
+                        </tooltip>
+                    </Button>
+                    <Button styleClass="nav-item" text="My Payments" maxWidth="Infinity">
+                        <graphic>
+                            <Icon glyph="WALLET" size="18"/>
+                        </graphic>
+                        <tooltip>
+                            <Tooltip text="Coming soon"/>
+                        </tooltip>
+                    </Button>
+                </VBox>
+                <Region VBox.vgrow="ALWAYS"/>
+                <Label fx:id="navFooter" styleClass="side-nav-footer" maxWidth="Infinity"/>
+            </VBox>
+        </left>
+        <center>
+            <ScrollPane fx:id="content" styleClass="workspace-content" fitToWidth="true" hbarPolicy="NEVER"
+                        focusTraversable="false"/>
+        </center>
+    </BorderPane>
+    <!-- Dialogs open here, above a dimmed window -->
+    <StackPane fx:id="dialogLayer" styleClass="dialog-layer" visible="false"/>
+</StackPane>
