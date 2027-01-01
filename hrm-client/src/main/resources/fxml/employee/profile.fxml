@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.genesis.hrm.client.common.Badge?>
+<?import com.genesis.hrm.client.common.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.ColumnConstraints?>
+<?import javafx.scene.layout.GridPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.employee.ProfileController"
+      styleClass="page">
+    <VBox styleClass="page-header">
+        <HBox styleClass="breadcrumb">
+            <Label text="My Workspace"/>
+            <Icon glyph="CHEVRON_RIGHT" size="12"/>
+            <Label styleClass="breadcrumb-current" text="My Profile"/>
+        </HBox>
+        <HBox styleClass="page-heading">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label styleClass="page-title" text="My Profile"/>
+                <Label styleClass="page-subtitle" text="Your personal, contact and payroll details."/>
+            </VBox>
+            <Button styleClass="button-primary" text="Edit profile" onAction="#editProfile">
+                <graphic>
+                    <Icon glyph="PENCIL"/>
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <HBox fx:id="savedBanner" styleClass="banner, banner-success" visible="false" managed="false">
+        <Icon glyph="CHECK_CIRCLE" size="18"/>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label styleClass="banner-title" text="Profile updated"/>
+            <Label fx:id="savedText" styleClass="banner-text" wrapText="true"/>
+        </VBox>
+        <Button styleClass="banner-dismiss" accessibleText="Dismiss" onAction="#dismissSaved">
+            <graphic>
+                <Icon glyph="CLOSE"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <fx:include source="profile-summary.fxml"/>
+
+    <GridPane styleClass="card-grid" hgap="16" vgap="16">
+        <columnConstraints>
+            <ColumnConstraints percentWidth="50"/>
+            <ColumnConstraints percentWidth="50"/>
+        </columnConstraints>
+
+        <VBox styleClass="card" maxHeight="Infinity">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Personal"/>
+                <Region HBox.hgrow="ALWAYS"/>
+                <Label styleClass="card-meta" text="Set by HR">
+                    <graphic>
+                        <Icon glyph="LOCK" size="12"/>
+                    </graphic>
+                </Label>
+            </HBox>
+            <GridPane styleClass="card-body, detail-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="detail">
+                    <Label styleClass="field-label" text="FIRST NAME"/>
+                    <Label fx:id="firstName" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="LAST NAME"/>
+                    <Label fx:id="lastName" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="ID TYPE"/>
+                    <Label fx:id="idType" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label fx:id="idNumberLabel" styleClass="field-label"/>
+                    <Label fx:id="idNumber" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.columnIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Contact"/>
+            </HBox>
+            <GridPane styleClass="card-body, detail-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="detail">
+                    <Label styleClass="field-label" text="PHONE"/>
+                    <Label fx:id="phone" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="EMAIL"/>
+                    <Label fx:id="email" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1" GridPane.columnSpan="2">
+                    <Label styleClass="field-label" text="ADDRESS"/>
+                    <Label fx:id="address" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.rowIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Emergency contact"/>
+            </HBox>
+            <GridPane styleClass="card-body, detail-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="detail">
+                    <Label styleClass="field-label" text="NAME"/>
+                    <Label fx:id="emergencyName" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="RELATIONSHIP"/>
+                    <Label fx:id="emergencyRelationship" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="PHONE"/>
+                    <Label fx:id="emergencyPhone" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+            </GridPane>
+        </VBox>
+
+        <VBox styleClass="card" maxHeight="Infinity" GridPane.rowIndex="1" GridPane.columnIndex="1">
+            <HBox styleClass="card-header">
+                <Label styleClass="card-title" text="Bank details (payroll)"/>
+            </HBox>
+            <GridPane styleClass="card-body, detail-grid">
+                <columnConstraints>
+                    <ColumnConstraints percentWidth="50"/>
+                    <ColumnConstraints percentWidth="50"/>
+                </columnConstraints>
+                <VBox styleClass="detail">
+                    <Label styleClass="field-label" text="BANK"/>
+                    <Label fx:id="bank" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="ACCOUNT HOLDER"/>
+                    <Label fx:id="accountHolder" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1">
+                    <Label styleClass="field-label" text="ACCOUNT NUMBER"/>
+                    <Label fx:id="accountNumber" styleClass="detail-value" wrapText="true"/>
+                </VBox>
+                <VBox styleClass="detail" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                    <Label styleClass="field-label" text="PAYROLL SYNC"/>
+                    <HBox>
+                        <Badge fx:id="payrollSync"/>
+                    </HBox>
+                </VBox>
+            </GridPane>
+        </VBox>
+    </GridPane>
+</VBox>

@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import com.genesis.hrm.client.common.Icon?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox xmlns:fx="http://javafx.com/fxml" fx:controller="com.genesis.hrm.client.employee.FamilyController"
+      styleClass="page">
+    <VBox styleClass="page-header">
+        <HBox styleClass="breadcrumb">
+            <Label text="My Workspace"/>
+            <Icon glyph="CHEVRON_RIGHT" size="12"/>
+            <Label styleClass="breadcrumb-current" text="Family Details"/>
+        </HBox>
+        <HBox styleClass="page-heading">
+            <VBox HBox.hgrow="ALWAYS">
+                <Label styleClass="page-title" text="Family Details"/>
+                <Label styleClass="page-subtitle" text="People related to you, used for benefits and emergencies."/>
+            </VBox>
+            <Button styleClass="button-primary" text="Add family member" onAction="#addMember">
+                <graphic>
+                    <Icon glyph="PLUS"/>
+                </graphic>
+            </Button>
+        </HBox>
+    </VBox>
+
+    <HBox fx:id="changeBanner" styleClass="banner, banner-success" visible="false" managed="false">
+        <Icon glyph="CHECK_CIRCLE" size="18"/>
+        <VBox HBox.hgrow="ALWAYS">
+            <Label fx:id="changeTitle" styleClass="banner-title"/>
+            <Label fx:id="changeText" styleClass="banner-text" wrapText="true"/>
+        </VBox>
+        <Button styleClass="banner-dismiss" accessibleText="Dismiss" onAction="#dismissChange">
+            <graphic>
+                <Icon glyph="CLOSE"/>
+            </graphic>
+        </Button>
+    </HBox>
+
+    <VBox styleClass="card">
+        <HBox styleClass="card-header">
+            <Label styleClass="card-title" text="Family members"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="memberCount" styleClass="card-count"/>
+        </HBox>
+        <TableView fx:id="members" styleClass="data-table">
+            <columns>
+                <TableColumn fx:id="nameColumn" styleClass="row-header" text="NAME"/>
+                <TableColumn fx:id="relationshipColumn" text="RELATIONSHIP" sortable="false"/>
+                <TableColumn fx:id="idColumn" text="IC / PASSPORT" sortable="false"/>
+                <TableColumn fx:id="birthColumn" text="DATE OF BIRTH" sortable="false"/>
+                <TableColumn fx:id="phoneColumn" text="CONTACT" sortable="false"/>
+                <TableColumn fx:id="actionsColumn" styleClass="align-right" sortable="false"/>
+            </columns>
+        </TableView>
+        <VBox fx:id="noMembers" styleClass="empty-state" visible="false" managed="false">
+            <StackPane styleClass="empty-state-icon">
+                <Icon glyph="USERS" size="26"/>
+            </StackPane>
+            <Label styleClass="empty-state-title" text="No family members yet"/>
+            <Label styleClass="empty-state-text" wrapText="true" maxWidth="420"
+                   text="Add your spouse, children, parents or others related to you, for benefits and emergencies."/>
+            <Button styleClass="button-outline" text="Add family member" onAction="#addMember">
+                <graphic>
+                    <Icon glyph="PLUS"/>
+                </graphic>
+            </Button>
+        </VBox>
+    </VBox>
+
+    <Label styleClass="footnote" wrapText="true"
+           text="Family details are visible to HR and included in your yearly leave report.">
+        <graphic>
+            <Icon glyph="INFO"/>
+        </graphic>
+    </Label>
+</VBox>
